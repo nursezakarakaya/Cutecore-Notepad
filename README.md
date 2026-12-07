@@ -20,3 +20,5 @@ Gifler bana ait değildir!
 
 * https://tenor.com/tr/users/nekomimiyu/stickers
 * https://64.media.tumblr.com/8561e926229e3d3d2d14ac2d7d3eead5/6cf4f3e0f6355bc4-b1/s640x960/4778ee09d33c824e513dd06ff2c6c4a2c5512b67.gifv
+* https://tenor.com/tr/users/juhan_editado_kk
+* https://tenor.com/tr/view/bunny-cute-gif-25924246
