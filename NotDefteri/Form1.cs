@@ -30,7 +30,7 @@ namespace NotDefteri
             this.Height = 400;
             this.MinimumSize = new Size(300, 200);
             this.BackColor = Color.Pink;
-            this.Icon = new Icon("icon.ico");
+            this.Icon = Properties.Resources.icon;
             this.KeyPreview = true; // Formun klavye kısayollarını dinlemesini sağlar
             this.KeyDown += Form1_KeyDown; // Ctrl+S için
 
@@ -39,7 +39,7 @@ namespace NotDefteri
             maskot.Location = new Point(10, 3);
             maskot.Size = new Size(77, 77);
             maskot.SizeMode = PictureBoxSizeMode.Zoom; // Gifin en boy oranını koruyarak kutuya sığdırıyo
-            maskot.Image = Image.FromFile("resim1.gif");
+            maskot.Image = Properties.Resources.resim1;
             this.Controls.Add(maskot);
 
             // Banner
@@ -47,7 +47,7 @@ namespace NotDefteri
             glitter.Location = new Point(100, 3);
             glitter.Size = new Size(250, 70);
             glitter.SizeMode = PictureBoxSizeMode.Zoom;
-            glitter.Image = Image.FromFile("glitter.gif");
+            glitter.Image = Properties.Resources.glitter;
             this.Controls.Add(glitter);
 
             // Yardım
@@ -56,7 +56,7 @@ namespace NotDefteri
             btnSoru.Size = new Size(35, 35);
             btnSoru.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSoru.SizeMode = PictureBoxSizeMode.Zoom;
-            btnSoru.Image = Image.FromFile("help1.png");
+            btnSoru.Image = Properties.Resources.help1;
             btnSoru.Cursor = Cursors.Hand;
             btnSoru.Click += BtnSoru_Click;
             this.Controls.Add(btnSoru);
@@ -67,7 +67,7 @@ namespace NotDefteri
             btnTema.Size = new Size(40, 40);
             btnTema.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnTema.SizeMode = PictureBoxSizeMode.Zoom;
-            btnTema.Image = Image.FromFile("tema.png");
+            btnTema.Image = Properties.Resources.tema;
             btnTema.Cursor = Cursors.Hand;
             btnTema.Click += BtnTema_Click;
             this.Controls.Add(btnTema);
@@ -78,7 +78,7 @@ namespace NotDefteri
             btnYeniDosya.Size = new Size(40, 40);
             btnYeniDosya.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnYeniDosya.SizeMode = PictureBoxSizeMode.Zoom;
-            btnYeniDosya.Image = Image.FromFile("yeni1.png");
+            btnYeniDosya.Image = Properties.Resources.yeni1;
             btnYeniDosya.Cursor = Cursors.Hand;
             btnYeniDosya.Click += BtnYeniDosya_Click;
             this.Controls.Add(btnYeniDosya);
@@ -181,9 +181,9 @@ namespace NotDefteri
             }
 
             // Gif ve İkon ayarlamaları (resimX.gif, helpX.png, yeniX.png)
-            maskot.Image = Image.FromFile("resim" + id + ".gif");
-            btnSoru.Image = Image.FromFile("help" + id + ".png");
-            btnYeniDosya.Image = Image.FromFile("yeni" + id + ".png");
+            maskot.Image = (Image)Properties.Resources.ResourceManager.GetObject("resim" + id);
+            btnSoru.Image = (Image)Properties.Resources.ResourceManager.GetObject("help" + id);
+            btnYeniDosya.Image = (Image)Properties.Resources.ResourceManager.GetObject("yeni" + id);
 
             // Seçim yapıldıktan sonra paneli otomatik kapat
             pnlTema.Visible = false;
