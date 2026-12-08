@@ -1,9 +1,9 @@
-# Cutecore Notepad Ver. 1.1
+# Cutecore Notepad Ver. 1.2
 
 Bilgisayarınızda not tutmayı daha eğlenceli hale getirecek estetik bir notepad uygulaması🩷
 
 <p align="center">
-<img width="500" alt="resim" src="https://github.com/user-attachments/assets/8aff7748-68be-4962-8bc1-558e7bbfec33" />
+<img width="500" alt="resim" src="https://github.com/user-attachments/assets/d2cf64d9-f514-44d7-be07-97faace568e6" />
 </p>
 
 ## Nasıl Kurulur?
