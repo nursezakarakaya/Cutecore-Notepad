@@ -1,9 +1,9 @@
-# Cutecore Notepad Ver. 1.0
+# Cutecore Notepad Ver. 1.2
 
 Bilgisayarınızda not tutmayı daha eğlenceli hale getirecek estetik bir notepad uygulaması🩷
 
 <p align="center">
-<img width="500" alt="resim" src="https://github.com/user-attachments/assets/23387c3d-745a-4fd6-86eb-176646e198c4" />
+<img width="500" alt="resim" src="https://github.com/user-attachments/assets/d2cf64d9-f514-44d7-be07-97faace568e6" />
 </p>
 
 ## Nasıl Kurulur?
@@ -20,3 +20,5 @@ Gifler bana ait değildir!
 
 * https://tenor.com/tr/users/nekomimiyu/stickers
 * https://64.media.tumblr.com/8561e926229e3d3d2d14ac2d7d3eead5/6cf4f3e0f6355bc4-b1/s640x960/4778ee09d33c824e513dd06ff2c6c4a2c5512b67.gifv
+* https://tenor.com/tr/users/juhan_editado_kk
+* https://tenor.com/tr/view/bunny-cute-gif-25924246
