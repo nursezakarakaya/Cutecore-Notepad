@@ -9,10 +9,18 @@ namespace NotDefteri
     {
         private string dosyaYolu = string.Empty; // sürüklenen dosyanın yolunu tutan değişken
         private TextBox metinAlani;
-        private PictureBox kediResmi; // :333
+        private PictureBox maskot; // :333
         private PictureBox glitter;
         private PictureBox btnSoru;
+        private PictureBox btnTema;
         private PictureBox btnYeniDosya;
+
+        // Tema menüsü
+        private Panel pnlTema;
+        private Panel kutuPembe;
+        private Panel kutuMor;
+        private Panel kutuMavi;
+        private Panel kutuTuruncu;
 
         public Form1()
         {
@@ -26,13 +34,13 @@ namespace NotDefteri
             this.KeyPreview = true; // Formun klavye kısayollarını dinlemesini sağlar
             this.KeyDown += Form1_KeyDown; // Ctrl+S için
 
-            // Kedi ayarları
-            kediResmi = new PictureBox();
-            kediResmi.Location = new Point(10, 3);
-            kediResmi.Size = new Size(77, 77);
-            kediResmi.SizeMode = PictureBoxSizeMode.Zoom; // Gifin en boy oranını koruyarak kutuya sığdırıyo
-            kediResmi.Image = Image.FromFile("kedi.gif");
-            this.Controls.Add(kediResmi);
+            // maskot ayarları
+            maskot = new PictureBox();
+            maskot.Location = new Point(10, 3);
+            maskot.Size = new Size(77, 77);
+            maskot.SizeMode = PictureBoxSizeMode.Zoom; // Gifin en boy oranını koruyarak kutuya sığdırıyo
+            maskot.Image = Image.FromFile("resim1.gif");
+            this.Controls.Add(maskot);
 
             // Banner
             glitter = new PictureBox();
@@ -44,14 +52,25 @@ namespace NotDefteri
 
             // Yardım
             btnSoru = new PictureBox();
-            btnSoru.Location = new Point(475, 23);
+            btnSoru.Location = new Point(422, 23);
             btnSoru.Size = new Size(35, 35);
             btnSoru.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSoru.SizeMode = PictureBoxSizeMode.Zoom;
-            btnSoru.Image = Image.FromFile("help.png");
+            btnSoru.Image = Image.FromFile("help1.png");
             btnSoru.Cursor = Cursors.Hand;
             btnSoru.Click += BtnSoru_Click;
             this.Controls.Add(btnSoru);
+
+            // Tema Butonu
+            btnTema = new PictureBox();
+            btnTema.Location = new Point(470, 20);
+            btnTema.Size = new Size(40, 40);
+            btnTema.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnTema.SizeMode = PictureBoxSizeMode.Zoom;
+            btnTema.Image = Image.FromFile("tema.png");
+            btnTema.Cursor = Cursors.Hand;
+            btnTema.Click += BtnTema_Click;
+            this.Controls.Add(btnTema);
 
             // Yeni Dosya Butonu
             btnYeniDosya = new PictureBox();
@@ -59,10 +78,31 @@ namespace NotDefteri
             btnYeniDosya.Size = new Size(40, 40);
             btnYeniDosya.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnYeniDosya.SizeMode = PictureBoxSizeMode.Zoom;
-            btnYeniDosya.Image = Image.FromFile("yeni.png");
+            btnYeniDosya.Image = Image.FromFile("yeni1.png");
             btnYeniDosya.Cursor = Cursors.Hand;
             btnYeniDosya.Click += BtnYeniDosya_Click;
             this.Controls.Add(btnYeniDosya);
+
+            // tema paneli ayarları
+            pnlTema = new Panel();
+            pnlTema.Location = new Point(455, 65); // Tema butonunun tam altına hizalı
+            pnlTema.Size = new Size(70, 70); // 2x2 sığacak boyutta
+            pnlTema.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlTema.BackColor = Color.WhiteSmoke;
+            pnlTema.Visible = false;
+            pnlTema.BorderStyle = BorderStyle.FixedSingle; // çerçeve
+            this.Controls.Add(pnlTema);
+
+            // Tema Renk Kutuları
+            kutuPembe = TemaKutusuOlustur(Color.Pink, 5, 5, 1);
+            kutuMor = TemaKutusuOlustur(Color.MediumPurple, 35, 5, 2);
+            kutuMavi = TemaKutusuOlustur(Color.LightSkyBlue, 5, 35, 3);
+            kutuTuruncu = TemaKutusuOlustur(Color.SandyBrown, 35, 35, 4);
+
+            pnlTema.Controls.Add(kutuPembe);
+            pnlTema.Controls.Add(kutuMor);
+            pnlTema.Controls.Add(kutuMavi);
+            pnlTema.Controls.Add(kutuTuruncu);
 
             // TextBox ayarları
             metinAlani = new TextBox();
@@ -85,11 +125,73 @@ namespace NotDefteri
             //butonları en öne getirdim
             btnSoru.BringToFront();
             btnYeniDosya.BringToFront();
+            btnTema.BringToFront();
+            pnlTema.BringToFront();
+        }
+
+        private void BtnTema_Click(object sender, EventArgs e)
+        {
+            pnlTema.BringToFront();
+            pnlTema.Visible = !pnlTema.Visible;
+        }
+
+        private Panel TemaKutusuOlustur(Color renk, int x, int y, int temaID)
+        {
+            Panel kutu = new Panel();
+            kutu.BackColor = renk;
+            kutu.Size = new Size(25, 25);
+            kutu.Location = new Point(x, y);
+            kutu.Cursor = Cursors.Hand;
+            kutu.BorderStyle = BorderStyle.FixedSingle;
+
+            // Kutucuğa tıklandığında temayı değiştirecek event
+            kutu.Click += (s, e) => TemaDegistir(temaID);  //temaID 1=pembe, 2=mor, 3=mavi, 4=turuncu
+            return kutu;
+        }
+
+        private void TemaDegistir(int id)
+        {
+            if (id == 1) // Pembe (Default)
+            {
+                this.BackColor = Color.Pink;
+                metinAlani.BackColor = Color.LavenderBlush;
+                maskot.Location = new Point(10, 3);
+                maskot.Size = new Size(77, 77);
+            }
+            else if (id == 2) // Mor
+            {
+                this.BackColor = Color.Thistle;
+                metinAlani.BackColor = Color.LavenderBlush;
+                maskot.Location = new Point(10, 3);
+                maskot.Size = new Size(75, 75);
+            }
+            else if (id == 3) // Mavi
+            {
+                this.BackColor = Color.LightSkyBlue;
+                metinAlani.BackColor = Color.AliceBlue;
+                maskot.Location = new Point(10, 5);
+                maskot.Size = new Size(70, 70);
+            }
+            else if (id == 4) // Turuncu
+            {
+                this.BackColor = Color.SandyBrown;
+                metinAlani.BackColor = Color.Bisque;
+                maskot.Size = new Size(60,60);
+                maskot.Location = new Point(15,10);
+            }
+
+            // Gif ve İkon ayarlamaları (resimX.gif, helpX.png, yeniX.png)
+            maskot.Image = Image.FromFile("resim" + id + ".gif");
+            btnSoru.Image = Image.FromFile("help" + id + ".png");
+            btnYeniDosya.Image = Image.FromFile("yeni" + id + ".png");
+
+            // Seçim yapıldıktan sonra paneli otomatik kapat
+            pnlTema.Visible = false;
         }
 
         private void BtnSoru_Click(object sender, EventArgs e)
         {
-            string mesaj = "Cutecore Notepad Version 1.1 \n\n" +
+            string mesaj = "Cutecore Notepad Version 1.2 \n\n" +
                            "♥ Düzenlemek istediğin belgeleri bu pencereye sürükleyerek açabilirsin!! :33\n\n" +
                            "♥ Yeni boş bir sayfa açmak için sağ üstteki butonu kullanman yeterli.\n\n" +
                            "♥ Ctrl+S ile yaptığın değişiklikleri kaydedebilirsin.\n\n" +
